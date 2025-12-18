@@ -247,8 +247,8 @@ function drawTicketOnCanvas(sCtx, width, height, scoreVal, magVal, isWin) {
 }
 
 function shareResult() {
-    const currentMag = Math.floor(score / 150);
-    const tweetText = `I just reached MAG Level ${currentMag} with a score of ${Math.floor(score)} in Seismic Runner! Can you beat me? @SeismicSys`;
+    const currentMag = Math.floor(score / 150) + 1;
+    const tweetText = `I just reached MAG Level ${currentMag} with a score of ${Math.floor(score)} in Seismic Runner! Can you beat me? @SeismicSys https://seismicrun.vercel.app/`;
     const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
     window.open(twitterUrl, '_blank');
 }
