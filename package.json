@@ -1,0 +1,25 @@
+{
+  "name": "seismic-runner",
+  "version": "1.0.0",
+  "description": "A high-octane 2D endless runner where speed is key.",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx http-server -c-1",
+    "generate-assets": "node create-assets.js && node create-character.js && node create-more-assets.js"
+  },
+  "keywords": [
+    "game",
+    "runner",
+    "canvas",
+    "javascript"
+  ],
+  "author": "Seismic Systems",
+  "license": "CC-BY-NC-4.0",
+  "dependencies": {
+    "canvas": "^3.2.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

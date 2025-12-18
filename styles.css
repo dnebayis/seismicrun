@@ -1,0 +1,536 @@
+/* Seismic Runner Game Styles */
+:root {
+  --seismic-dark-brown: #38261C;
+  --seismic-medium-brown: #795231;
+  --seismic-light-brown: #CDB296;
+  --seismic-off-white: #E6DED6;
+  --seismic-accent: #FF5A5F;
+  /* Adding a pop of color */
+  --seismic-text-dark: #535353;
+  --seismic-text-light: #ACACAC;
+}
+
+/* Dark Mode Removed */
+
+/* Removed page-background filter to keep outside area solid black */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-main: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Suisse Intl', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--seismic-off-white);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.page-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #D1CCBF;
+  z-index: -1;
+}
+
+/* Footer Styles */
+.game-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  background: linear-gradient(to top, rgba(56, 38, 28, 0.9), transparent);
+  font-family: 'Suisse Intl', sans-serif;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-link {
+  color: var(--seismic-off-white);
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.footer-link:hover {
+  opacity: 1;
+  color: var(--seismic-light-brown);
+}
+
+.separator {
+  color: var(--seismic-light-brown);
+  opacity: 0.5;
+}
+
+.footer-right {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.attribution-text a {
+  color: var(--seismic-light-brown);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.attribution-text a:hover {
+  color: var(--seismic-white);
+  text-decoration: underline;
+}
+
+.game-wrapper {
+  position: relative;
+  width: 1000px;
+  /* Optimized size */
+  max-width: 90vw;
+  height: 600px;
+  /* Optimized size */
+  max-height: 80vh;
+  margin: 0 auto;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+}
+
+.game-container {
+  width: 100%;
+  height: 100%;
+  background-color: #E6DED6;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+#pause-screen h1 {
+  font-size: 64px;
+  color: var(--seismic-accent);
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(56, 38, 28, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  transition: opacity 0.3s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-content {
+  text-align: center;
+  color: var(--seismic-off-white);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.overlay-content h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0px var(--seismic-medium-brown);
+}
+
+.overlay-content h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: var(--seismic-light-brown);
+}
+
+.overlay-content p {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  font-family: 'Suisse Intl', monospace;
+}
+
+.overlay-content .final-score span {
+  font-size: 36px;
+  color: var(--seismic-accent);
+  display: block;
+  margin-top: 10px;
+}
+
+.game-logo {
+  max-width: 400px;
+  width: 80%;
+  height: auto;
+  margin-bottom: 20px;
+  filter: drop-shadow(2px 2px 0px var(--seismic-medium-brown));
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+.shiny-btn {
+  display: flex;
+  justify-content: center;
+  /* Ensure content inside is centered */
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--seismic-medium-brown), var(--seismic-dark-brown));
+  color: var(--seismic-off-white);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 10px auto;
+  /* Centering fix for flex display */
+}
+
+.shiny-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.shiny-btn:hover::before {
+  left: 100%;
+}
+
+.shiny-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  border-color: var(--seismic-light-brown);
+}
+
+.shiny-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Specific Button Colors */
+.share-btn {
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  /* X Black */
+}
+
+.download-btn {
+  background: linear-gradient(135deg, var(--seismic-accent), #d14549);
+  /* Red Accent */
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+.score-container {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  display: flex;
+  gap: 20px;
+  font-family: 'Suisse Intl', monospace;
+  font-size: 24px;
+  font-weight: 800;
+  z-index: 10;
+  text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.2);
+}
+
+.score {
+  color: var(--seismic-text-dark);
+}
+
+.high-score {
+  color: var(--seismic-text-light);
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mobile-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: none;
+  justify-content: center;
+  gap: 40px;
+  z-index: 10;
+}
+
+.control-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(145deg, #795231, #38261C);
+  color: var(--seismic-off-white);
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: 2px solid var(--seismic-light-brown);
+}
+
+.control-btn:active {
+  transform: scale(0.9);
+}
+
+/* Sound button - Top Right */
+/* External Header Styles */
+.external-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  /* Let clicks pass through to game */
+  z-index: 200;
+}
+
+.sound-btn {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  color: var(--seismic-medium-brown);
+}
+
+.sound-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.sound-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.external-logo {
+  width: 150px;
+  /* Small corner logo */
+  height: auto;
+  pointer-events: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* Sound button - Top Right */
+.sound-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(56, 38, 28, 0.6);
+  backdrop-filter: blur(5px);
+  color: var(--seismic-off-white);
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.sound-btn:hover {
+  background: rgba(121, 82, 49, 0.9);
+  transform: scale(1.1);
+}
+
+/* Magnitude Notification - Adjusted position */
+.magnitude-popup {
+  position: absolute;
+  top: 130px;
+  /* Lowered to not overlap with UI/Score */
+  right: 30px;
+  width: auto;
+  text-align: right;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.magnitude-text {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 28px;
+  margin-bottom: 5px;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+  animation: slideInFade 3s forwards;
+}
+
+@keyframes slideInFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Ticket Preview */
+.ticket-preview-container {
+  margin: 20px auto;
+  width: 100%;
+  max-width: 400px;
+  /* Smaller preview */
+  display: flex;
+  justify-content: center;
+}
+
+#ticket-preview {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+#ticket-preview:hover {
+  transform: scale(1.02);
+}
+
+#ticket-preview.hidden {
+  display: none;
+}
+
+/* Show mobile controls on smaller screens */
+@media (max-width: 768px) {
+  .mobile-controls {
+    display: flex;
+  }
+
+  .score {
+    font-size: 20px;
+    padding: 3px 12px;
+  }
+
+  .game-wrapper {
+    height: 70vh;
+  }
+
+  .page-links {
+    gap: 15px;
+    bottom: 80px;
+  }
+
+  .page-links a {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .attribution {
+    font-size: 12px;
+    bottom: 20px;
+  }
+}

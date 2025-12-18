@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seismic Runner v25</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=25">
+</head>
+
+<body>
+    <div class="page-background"></div>
+
+    <div class="external-header">
+        <img src="assets/logo.png" alt="Seismic Logo" class="external-logo">
+        <button id="sound-btn" class="sound-btn" aria-label="Toggle Sound">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path
+                    d="M15.54 8.46C16.4774 9.39764 17.004 10.6692 17.004 11.995C17.004 13.3208 16.4774 14.5924 15.54 15.53"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M19.07 4.93C20.9447 6.80527 21.9979 9.34836 21.9979 12C21.9979 14.6516 20.9447 17.1947 19.07 19.07"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+
+    <footer class="game-footer">
+        <div class="footer-left">
+            <a href="https://docs.seismic.systems/" target="_blank" class="footer-link">Documentation</a>
+            <span class="separator">•</span>
+            <a href="https://www.seismic.systems/" target="_blank" class="footer-link">Main Site</a>
+        </div>
+
+        <div class="footer-right">
+            <span class="attribution-text">Built by <a href="https://x.com/0xshawtyy" target="_blank">@0xshawtyy</a> &
+                <a href="https://x.com/batu_rr" target="_blank">@batu_rr</a></span>
+        </div>
+    </footer>
+
+    <div class="game-wrapper">
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+
+            <div id="game-over-screen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2>GAME OVER</h2>
+                    <p class="final-score">Score: <span id="final-score-value">0</span></p>
+
+                    <div class="ticket-preview-container">
+                        <img id="ticket-preview" alt="Ticket Preview" class="hidden">
+                    </div>
+
+                    <div class="button-group">
+                        <button id="share-btn" class="shiny-btn share-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                            Share on X
+                        </button>
+                        <button id="download-btn" class="shiny-btn download-btn" aria-label="Download Ticket">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button id="restart-btn" class="shiny-btn restart-btn">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pause-screen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h1>PAUSED</h1>
+                    <p>Press ESC to Resume</p>
+                </div>
+            </div>
+
+            <div id="start-screen" class="game-overlay">
+                <div class="overlay-content">
+                    <img src="assets/logo.png" alt="Seismic Runner Logo" class="game-logo">
+                    <p>Press Space to Start</p>
+                    <button id="start-btn" class="shiny-btn">Play Now</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="score-container">
+            <div class="high-score">HI <span id="high-score-value">0</span></div>
+            <div class="score"><span id="score-value">00000</span></div>
+        </div>
+
+        <div class="mobile-controls">
+            <button id="jump-btn" class="control-btn">↑</button>
+            <button id="duck-btn" class="control-btn">↓</button>
+        </div>
+
+
+    </div>
+
+    <script src="script.js?v=25"></script>
+</body>
+
+</html>
