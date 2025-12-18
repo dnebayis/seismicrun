@@ -82,11 +82,16 @@ function handleGameOver() {
     gameRunning = false;
     const title = document.querySelector('#game-over-screen h2');
     if (title) title.textContent = "GAME OVER";
+
+    const previewImg = document.getElementById('ticket-preview');
+    if (previewImg) previewImg.classList.add('hidden');
+
     gameOverScreen.classList.remove('hidden');
     const finalScore = Math.floor(score);
-    const finalMag = Math.floor(score / 150);
-    finalScoreElement.textContent = finalScore;
-    generateTicketPreview(finalScore, finalMag, false);
+    const finalScorePadded = finalScore.toString().padStart(5, '0');
+    const finalMag = Math.floor(score / 150) + 1;
+    finalScoreElement.textContent = finalScorePadded;
+    generateTicketPreview(finalScorePadded, finalMag, false);
 }
 
 function handleGameWin() {
@@ -94,11 +99,16 @@ function handleGameWin() {
     gameRunning = false;
     const title = document.querySelector('#game-over-screen h2');
     if (title) title.textContent = "YOU WON!";
+
+    const previewImg = document.getElementById('ticket-preview');
+    if (previewImg) previewImg.classList.add('hidden');
+
     gameOverScreen.classList.remove('hidden');
     const finalScore = Math.floor(score);
-    const finalMag = Math.floor(score / 150);
-    finalScoreElement.textContent = finalScore;
-    generateTicketPreview(finalScore, finalMag, true);
+    const finalScorePadded = finalScore.toString().padStart(5, '0');
+    const finalMag = Math.floor(score / 150) + 1;
+    finalScoreElement.textContent = finalScorePadded;
+    generateTicketPreview(finalScorePadded, finalMag, true);
 }
 
 const shareBtn = document.getElementById('share-btn');
@@ -246,8 +256,9 @@ function shareResult() {
 function downloadTicket() {
     if (!ticketDataUrl) {
         const finalScore = Math.floor(score);
-        const finalMag = Math.floor(score / 150);
-        generateTicketPreview(finalScore, finalMag, false);
+        const finalScorePadded = finalScore.toString().padStart(5, '0');
+        const finalMag = Math.floor(score / 150) + 1;
+        generateTicketPreview(finalScorePadded, finalMag, false);
     }
     if (ticketDataUrl) {
         const link = document.createElement('a');
@@ -976,6 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
         player.is_on_ground = true;
         player.jumping = false;
         player.ducking = false;
+        ticketDataUrl = null;
         ground.reset();
         startBackgroundMusic();
         startScreen.classList.add('hidden');
